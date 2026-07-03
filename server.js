@@ -64,6 +64,15 @@ function dbAll(sql, ...params) { return db.prepare(sql).all(...params) }
 function dbRun(sql, ...params) { return db.prepare(sql).run(...params) }
 function dbCount(sql, ...params) { const r = db.prepare(sql).get(...params); return r ? r.c : 0 }
 
+// Add sort_order column if missing
+try { db.exec("ALTER TABLE articles ADD COLUMN sort_order INTEGER DEFAULT 0"); } catch {}
+// Set sort_order for existing articles that still have 0
+const needSort = dbCount("SELECT COUNT(*) as c FROM articles WHERE sort_order = 0 OR sort_order IS NULL");
+if (needSort) {
+    const rows = dbAll("SELECT id FROM articles ORDER BY created_at ASC");
+    rows.forEach((r, i) => dbRun("UPDATE articles SET sort_order = ? WHERE id = ?", i + 1, r.id));
+}
+
 // Seed admin
 const adminExists = dbCount("SELECT COUNT(*) as c FROM users WHERE username = ?", 'admin');
 if (!adminExists) {
@@ -181,7 +190,7 @@ app.get('/', (req, res) => {
         SELECT a.*, c.name as cat_name, c.slug as cat_slug,
         (SELECT COUNT(*) FROM comments co WHERE co.article_id = a.id AND co.status='approved') as comment_count
         FROM articles a LEFT JOIN categories c ON a.category_id = c.id ${where}
-        ORDER BY a.created_at DESC LIMIT ? OFFSET ?
+        ORDER BY a.sort_order ASC, a.created_at DESC LIMIT ? OFFSET ?
     `, ...params, perPage, offset);
 
     const categories = dbAll("SELECT * FROM categories ORDER BY name");
@@ -288,12 +297,26 @@ app.get('/admin/articles', requireAdmin, (req, res) => {
         return res.redirect('/admin/articles');
     }
 
+    if ((action === 'moveup' || action === 'movedown') && req.query.id) {
+        const cur = dbGet("SELECT id, sort_order FROM articles WHERE id = ?", req.query.id);
+        if (cur) {
+            const neighbor = action === 'moveup'
+                ? dbGet("SELECT id, sort_order FROM articles WHERE sort_order < ? ORDER BY sort_order DESC LIMIT 1", cur.sort_order)
+                : dbGet("SELECT id, sort_order FROM articles WHERE sort_order > ? ORDER BY sort_order ASC LIMIT 1", cur.sort_order);
+            if (neighbor) {
+                dbRun("UPDATE articles SET sort_order = ? WHERE id = ?", neighbor.sort_order, cur.id);
+                dbRun("UPDATE articles SET sort_order = ? WHERE id = ?", cur.sort_order, neighbor.id);
+            }
+        }
+        return res.redirect('/admin/articles');
+    }
+
     const page = Math.max(1, parseInt(req.query.hal) || 1);
     const perPage = 15;
     const offset = (page - 1) * perPage;
     const total = dbGet("SELECT COUNT(*) as c FROM articles").c;
     const totalPages = Math.ceil(total / perPage);
-    const articles = dbAll("SELECT a.*, c.name as cat_name FROM articles a LEFT JOIN categories c ON a.category_id = c.id ORDER BY a.created_at DESC LIMIT ? OFFSET ?", perPage, offset);
+    const articles = dbAll("SELECT a.*, c.name as cat_name FROM articles a LEFT JOIN categories c ON a.category_id = c.id ORDER BY a.sort_order ASC, a.created_at DESC LIMIT ? OFFSET ?", perPage, offset);
 
     res.render('admin/articles', { articles, total, totalPages, page, username: req.session.admin_username, formatDate });
 });

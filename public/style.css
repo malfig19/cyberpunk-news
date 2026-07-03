@@ -877,6 +877,14 @@ footer .cyber-line{
 .admin-table .actions .edit:hover{background:var(--cyan);color:var(--dark)}
 .admin-table .actions .delete{border:1px solid var(--magenta);color:var(--magenta)}
 .admin-table .actions .delete:hover{background:var(--magenta);color:#000}
+.admin-table .actions .reorder{
+    padding:5px 10px;
+    font-size:.75rem;
+    border:1px solid var(--glass-border);
+    color:var(--text-dark);
+}
+.admin-table .actions .reorder:hover{color:var(--cyan);border-color:var(--cyan)}
+.admin-table .actions .reorder.down:hover{color:var(--gold);border-color:var(--gold)}
 .admin-table .status{
     display:inline-block;
     padding:3px 12px;
