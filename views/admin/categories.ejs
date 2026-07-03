@@ -1,0 +1,40 @@
+<%- include('../partials/admin-header', { heading: 'KELOLA KATEGORI', activeNav: 'categories', username: username }) %>
+
+<% if (typeof msg !== 'undefined' && msg) { %>
+<div class="msg <%= msgType %>"><%= msg %></div>
+<% } %>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:40px">
+    <div>
+        <h2 style="font-size:1rem;letter-spacing:2px;color:var(--cyan);margin-bottom:20px">// TAMBAH KATEGORI</h2>
+        <form method="POST" action="/admin/categories" style="display:flex;gap:12px">
+            <input type="text" name="name" placeholder="Nama kategori..." required style="flex:1;padding:12px 16px;background:rgba(10,12,30,0.6);border:1px solid var(--glass-border);color:var(--text);font-family:'Share Tech Mono',monospace;font-size:.85rem;outline:none">
+            <button type="submit" class="btn btn-primary">+ Tambah</button>
+        </form>
+    </div>
+
+    <div>
+        <h2 style="font-size:1rem;letter-spacing:2px;color:var(--cyan);margin-bottom:20px">// DAFTAR KATEGORI</h2>
+        <div class="admin-table-wrap">
+            <table class="admin-table">
+                <thead>
+                    <tr><th>Nama</th><th>Slug</th><th>Artikel</th><th>Aksi</th></tr>
+                </thead>
+                <tbody>
+                    <% categories.forEach(function(cat) { %>
+                    <tr>
+                        <td><%= cat.name %></td>
+                        <td style="color:var(--text-dark)"><%= cat.slug %></td>
+                        <td><%= cat.article_count %></td>
+                        <td class="actions">
+                            <a href="/admin/categories?delete=<%= cat.id %>" class="delete" onclick="return confirm('Hapus kategori <%= cat.name %>?')">Hapus</a>
+                        </td>
+                    </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<%- include('../partials/admin-footer') %>

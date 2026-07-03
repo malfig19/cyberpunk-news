@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050510"/>
+      <stop offset="100%" stop-color="#1a0505"/>
+    </linearGradient>
+    <filter id="glitch">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="2"/>
+      <feDisplacementMap in="SourceGraphic" scale="4"/>
+    </filter>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glow-strong">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="binary" width="20" height="20" patternUnits="userSpaceOnUse">
+      <text x="0" y="12" font-family="monospace" font-size="6" fill="#00ff41" opacity="0.15">01</text>
+    </pattern>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="url(#binary)"/>
+  <!-- Red alert bars -->
+  <rect x="0" y="0" width="800" height="3" fill="#ff00de" opacity="0.6" filter="url(#glow)"/>
+  <rect x="0" y="447" width="800" height="3" fill="#ff00de" opacity="0.6" filter="url(#glow)"/>
+  <!-- Warning triangle exclamation -->
+  <g transform="translate(400, 160)" filter="url(#glow-strong)">
+    <polygon points="0,-80 92,80 -92,80" fill="none" stroke="#ff00de" stroke-width="3" opacity="0.9"/>
+    <polygon points="0,-70 80,70 -80,70" fill="#ff00de" opacity="0.05"/>
+    <text x="0" y="15" text-anchor="middle" font-family="Arial" font-size="60" font-weight="700" fill="#ff00de">!</text>
+  </g>
+  <!-- Glitchy text effects (duplicate offset) -->
+  <text x="405" y="248" text-anchor="middle" font-family="Orbitron, monospace" font-size="26" font-weight="700" fill="#00f0ff" filter="url(#glow)" letter-spacing="4" opacity="0.5">CYBER ATTACK 2026</text>
+  <text x="395" y="248" text-anchor="middle" font-family="Orbitron, monospace" font-size="26" font-weight="700" fill="#ff00de" filter="url(#glow)" letter-spacing="4" opacity="0.5">CYBER ATTACK 2026</text>
+  <text x="400" y="248" text-anchor="middle" font-family="Orbitron, monospace" font-size="26" font-weight="700" fill="#fff" filter="url(#glow)" letter-spacing="4">CYBER ATTACK 2026</text>
+  <!-- Shield with crack -->
+  <g transform="translate(400, 340)" filter="url(#glow)">
+    <path d="M0,-30 L40,0 L40,20 Q40,35 0,50 Q-40,35 -40,20 L-40,0 Z" fill="none" stroke="#ff00de" stroke-width="2" opacity="0.4"/>
+    <path d="M-20,-10 L5,15 L-25,5" stroke="#ff00de" stroke-width="1" fill="none" opacity="0.6"/>
+    <path d="M15,-5 L25,15" stroke="#ff00de" stroke-width="1" fill="none" opacity="0.4"/>
+  </g>
+  <!-- Matrix-style falling code lines -->
+  <g font-family="monospace" font-size="10" fill="#00ff41" opacity="0.12">
+    <text x="50" y="50">01001101</text>
+    <text x="50" y="70">10110010</text>
+    <text x="50" y="90">11001011</text>
+    <text x="150" y="100">01101001</text>
+    <text x="150" y="120">10010110</text>
+    <text x="650" y="60">11100010</text>
+    <text x="650" y="80">01011101</text>
+    <text x="650" y="100">10101011</text>
+    <text x="700" y="150">00110100</text>
+    <text x="700" y="170">11001010</text>
+    <text x="100" y="380">10110101</text>
+    <text x="100" y="400">01001010</text>
+    <text x="680" y="370">10010110</text>
+    <text x="680" y="390">01101101</text>
+  </g>
+  <!-- Scanning line -->
+  <rect x="0" y="0" width="800" height="2" fill="#ff00de" opacity="0.3">
+    <animate attributeName="y" values="0;448;0" dur="4s" repeatCount="indefinite"/>
+  </rect>
+  <!-- Subtitle -->
+  <text x="400" y="405" text-anchor="middle" font-family="monospace" font-size="11" fill="#555" letter-spacing="3">PHANTOM COLLECTIVE // 100M RECORDS COMPROMISED</text>
+</svg>

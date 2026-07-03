@@ -1,0 +1,39 @@
+<%- include('../partials/admin-header', { heading: 'KELOLA ARTIKEL', activeNav: 'articles', username: username }) %>
+
+<div class="admin-actions">
+    <span style="font-family:'Share Tech Mono',monospace;font-size:.8rem;color:var(--text-dark)"><%= total %> artikel total</span>
+    <a href="/admin/article-form?action=create" class="btn btn-primary">+ TULIS ARTIKEL</a>
+</div>
+
+<div class="admin-table-wrap">
+    <table class="admin-table">
+        <thead>
+            <tr><th>Judul</th><th>Kategori</th><th>Status</th><th>Tanggal</th><th>Aksi</th></tr>
+        </thead>
+        <tbody>
+            <% articles.forEach(function(a) { %>
+            <tr>
+                <td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><%= a.title %></td>
+                <td><%= a.cat_name || '-' %></td>
+                <td><span class="status <%= a.status %>"><%= a.status %></span></td>
+                <td><%= formatDate(a.created_at) %></td>
+                <td class="actions">
+                    <a href="/admin/article-form?action=edit&id=<%= a.id %>" class="edit">Edit</a>
+                    <a href="/admin/articles?action=toggle&id=<%= a.id %>" class="edit" style="border-color:var(--gold);color:var(--gold)">Toggle</a>
+                    <a href="/admin/articles?action=delete&id=<%= a.id %>" class="delete" onclick="return confirm('Hapus artikel ini?')">Hapus</a>
+                </td>
+            </tr>
+            <% }) %>
+        </tbody>
+    </table>
+</div>
+
+<% if (totalPages > 1) { %>
+<div class="pagination" style="margin-top:25px">
+    <% for (var i = 1; i <= totalPages; i++) { %>
+    <a href="/admin/articles?hal=<%= i %>" class="<%= i === page ? 'active' : '' %>"><%= i %></a>
+    <% } %>
+</div>
+<% } %>
+
+<%- include('../partials/admin-footer') %>

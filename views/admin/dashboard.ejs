@@ -1,0 +1,49 @@
+<%- include('../partials/admin-header', { heading: 'DASHBOARD', activeNav: 'dashboard', username: username }) %>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <span class="number"><%= totalArticles %></span>
+        <div class="label">Total Artikel</div>
+    </div>
+    <div class="stat-card magenta">
+        <span class="number"><%= totalPublished %></span>
+        <div class="label">Published</div>
+    </div>
+    <div class="stat-card gold">
+        <span class="number"><%= totalCategories %></span>
+        <div class="label">Kategori</div>
+    </div>
+    <div class="stat-card green">
+        <span class="number"><%= totalComments %></span>
+        <div class="label">Komentar</div>
+    </div>
+</div>
+
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+    <h2 style="font-size:1.1rem;letter-spacing:2px;color:var(--cyan)">// ARTIKEL TERBARU</h2>
+    <a href="/admin/article-form?action=create" class="btn btn-primary btn-sm">+ Tulis Artikel</a>
+</div>
+
+<div class="admin-table-wrap">
+    <table class="admin-table">
+        <thead>
+            <tr><th>Judul</th><th>Kategori</th><th>Status</th><th>Tanggal</th><th>Aksi</th></tr>
+        </thead>
+        <tbody>
+            <% recent.forEach(function(a) { %>
+            <tr>
+                <td><%= truncate(a.title, 50) %></td>
+                <td><%= a.cat_name || '-' %></td>
+                <td><span class="status <%= a.status %>"><%= a.status %></span></td>
+                <td><%= formatDate(a.created_at) %></td>
+                <td class="actions">
+                    <a href="/admin/article-form?action=edit&id=<%= a.id %>" class="edit">Edit</a>
+                    <a href="/admin/articles?action=delete&id=<%= a.id %>" class="delete" onclick="return confirm('Hapus artikel ini?')">Hapus</a>
+                </td>
+            </tr>
+            <% }) %>
+        </tbody>
+    </table>
+</div>
+
+<%- include('../partials/admin-footer') %>

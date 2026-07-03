@@ -1,0 +1,81 @@
+<%- include('partials/header', { categories: categories }) %>
+
+<article class="article-single">
+    <a href="/" class="back">← Kembali ke Berita</a>
+
+    <div class="featured-img fade-in visible">
+        <% if (article.image) { %>
+        <img src="/uploads/<%= article.image %>" alt="<%= article.title %>">
+        <% } else { %>
+        <span class="no-img">[ IMAGE DATA UNAVAILABLE ]</span>
+        <% } %>
+    </div>
+
+    <span class="single-cat"><%= article.cat_name || 'Uncategorized' %></span>
+    <h1 class="fade-in visible"><%= article.title %></h1>
+
+    <div class="single-meta fade-in visible">
+        <span>📅 <%= formatDate(article.created_at) %></span>
+        <span>👤 Admin</span>
+        <span>💬 <%= comments.length %> komentar</span>
+    </div>
+
+    <div class="content fade-in visible">
+        <% article.content.split('\n\n').forEach(function(p) { %>
+        <p><%= p.replace(/\n/g, '<br>') %></p>
+        <% }) %>
+    </div>
+
+    <% if (related.length > 0) { %>
+    <div style="margin-top:50px;padding-top:30px;border-top:1px solid var(--glass-border)">
+        <h3 style="font-family:'Orbitron',sans-serif;font-size:1rem;letter-spacing:2px;color:var(--magenta);margin-bottom:20px">// BERITA TERKAIT</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px">
+            <% related.forEach(function(r) { %>
+            <a href="/article?slug=<%= r.slug %>" style="display:block;padding:15px;border:1px solid var(--glass-border);font-family:'Share Tech Mono',monospace;font-size:.85rem;color:var(--text-dim);transition:0.3s">
+                → <%= r.title %>
+            </a>
+            <% }) %>
+        </div>
+    </div>
+    <% } %>
+
+    <!-- COMMENTS -->
+    <div class="comments-section fade-in">
+        <h3>// KOMENTAR (<%= comments.length %>)</h3>
+
+        <% if (typeof msg !== 'undefined' && msg) { %>
+        <div class="msg <%= msgType %>"><%= msg %></div>
+        <% } %>
+
+        <% if (comments.length > 0) { %>
+        <% comments.forEach(function(c) { %>
+        <div class="comment">
+            <div class="comment-meta">
+                <strong><%= c.author_name %></strong>
+                <span><%= timeAgo(c.created_at) %></span>
+            </div>
+            <p><%= c.content.replace(/\n/g, '<br>') %></p>
+        </div>
+        <% }) %>
+        <% } else { %>
+        <p style="font-family:'Share Tech Mono',monospace;color:var(--text-dark);font-size:.85rem;margin-bottom:30px">Belum ada komentar. Jadilah yang pertama!</p>
+        <% } %>
+
+        <form class="comment-form" method="POST" action="/article?slug=<%= article.slug %>">
+            <input type="text" name="author_name" placeholder="Nama Anda *" required>
+            <input type="email" name="author_email" placeholder="Email (opsional)">
+            <textarea name="content" placeholder="Tulis komentar Anda... *" required></textarea>
+            <button type="submit" name="submit_comment">Kirim Komentar</button>
+        </form>
+    </div>
+</article>
+
+<footer style="margin-top:80px">
+    <div class="cyber-line"></div>
+    <p>ALFI PORTAL // Designed with 🌀 from the digital frontier</p>
+    <p style="margin-top:8px;color:#333">// ALL RIGHTS RESERVED // 2026</p>
+</footer>
+
+<script src="/script.js"></script>
+</body>
+</html>

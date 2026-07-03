@@ -1,0 +1,59 @@
+<%- include('partials/header', { categories: categories }) %>
+
+<section class="search-page">
+    <div class="container">
+        <span class="section-tag">// PENCARIAN</span>
+        <h2 class="section-title">SEARCH RESULTS</h2>
+
+        <form class="search-box" method="GET" action="/search" style="margin-bottom:40px">
+            <input type="text" name="q" placeholder="Cari berita..." value="<%= typeof q !== 'undefined' ? q : '' %>">
+            <button type="submit">CARI</button>
+        </form>
+
+        <% if (typeof q !== 'undefined' && q) { %>
+        <p class="search-result-info fade-in visible">
+            Menampilkan <strong><%= total %></strong> hasil untuk "<strong><%= q %></strong>"
+        </p>
+
+        <% if (articles.length > 0) { %>
+        <div class="article-grid">
+            <% articles.forEach(function(a) { %>
+            <article class="article-card fade-in">
+                <div class="thumb">
+                    <span class="no-img">[ no image ]</span>
+                    <span class="cat-tag"><%= a.cat_name || 'Uncategorized' %></span>
+                </div>
+                <div class="body">
+                    <div class="meta">
+                        <span>📅 <%= formatDate(a.created_at) %></span>
+                    </div>
+                    <h3><%= a.title %></h3>
+                    <p class="excerpt"><%= truncate(a.excerpt || a.content, 120) %></p>
+                    <a href="/article?slug=<%= a.slug %>" class="read-more">Baca Selengkapnya →</a>
+                </div>
+            </article>
+            <% }) %>
+        </div>
+
+        <% if (totalPages > 1) { %>
+        <div class="pagination fade-in">
+            <% for (var i = 1; i <= totalPages; i++) { %>
+            <a href="/search?q=<%= encodeURIComponent(q) %>&hal=<%= i %>" class="<%= i === page ? 'active' : '' %>"><%= i %></a>
+            <% } %>
+        </div>
+        <% } %>
+        <% } else { %>
+        <div style="text-align:center;padding:80px 0;font-family:'Share Tech Mono',monospace;color:var(--text-dark)">
+            <div style="font-size:3rem;margin-bottom:20px;color:var(--text-dark)">[ 404 ]</div>
+            <p style="font-size:1rem;letter-spacing:2px">Tidak ada hasil untuk pencarian tersebut.</p>
+        </div>
+        <% } %>
+        <% } else { %>
+        <div style="text-align:center;padding:80px 0;font-family:'Share Tech Mono',monospace;color:var(--text-dark)">
+            <p style="font-size:1rem;letter-spacing:2px">Masukkan kata kunci untuk mencari berita.</p>
+        </div>
+        <% } %>
+    </div>
+</section>
+
+<%- include('partials/footer') %>

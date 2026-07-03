@@ -1,0 +1,76 @@
+<%- include('partials/header', { categories: categories }) %>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-badge">// SYSTEM ONLINE // v3.0</div>
+    <h1>
+        <span class="glitch" data-text="PORTAL BERITA">PORTAL BERITA</span><br>
+        <span style="color:var(--magenta);font-size:clamp(1rem,3vw,1.8rem);letter-spacing:8px;display:block;margin-top:5px">CYBERPUNK // LUAR ANGKASA</span>
+    </h1>
+    <p class="hero-sub">Menjelajahi <span>teknologi</span>, <span>sains</span>, dan <span>dunia digital</span> dari ujung galaksi ke dalam sistem.<br>Semua dalam satu portal.</p>
+    <form class="search-box" action="/search" method="GET">
+        <input type="text" name="q" placeholder="Cari berita..." value="<%= typeof search !== 'undefined' ? search : '' %>">
+        <button type="submit">CARI</button>
+    </form>
+    <div class="scroll-indicator">
+        <span>SCROLL</span>
+        <div class="line"></div>
+    </div>
+</section>
+
+<!-- NEWS -->
+<section id="berita">
+    <div class="container">
+        <span class="section-tag">// BERITA TERKINI</span>
+        <h2 class="section-title">LATEST NEWS</h2>
+
+        <div class="category-filters fade-in">
+            <a href="/" class="<%= !catSlug ? 'active' : '' %>">Semua</a>
+            <% categories.forEach(function(cat) { %>
+            <a href="/?kategori=<%= cat.slug %>" class="<%= catSlug === cat.slug ? 'active' : '' %>"><%= cat.name %></a>
+            <% }) %>
+        </div>
+
+        <% if (articles.length === 0) { %>
+        <div style="text-align:center;padding:80px 0;font-family:'Share Tech Mono',monospace;color:var(--text-dark)">
+            <div style="font-size:3rem;margin-bottom:20px;color:var(--text-dark)">[ ! ]</div>
+            <p style="font-size:1rem;letter-spacing:2px">Tidak ada berita ditemukan.</p>
+        </div>
+        <% } else { %>
+        <div class="article-grid">
+            <% articles.forEach(function(a) { %>
+            <article class="article-card fade-in">
+                <div class="thumb">
+                    <% if (a.image) { %>
+                    <img src="/uploads/<%= a.image %>" alt="<%= a.title %>">
+                    <% } else { %>
+                    <span class="no-img">[ no image ]</span>
+                    <% } %>
+                    <span class="cat-tag"><%= a.cat_name || 'Uncategorized' %></span>
+                </div>
+                <div class="body">
+                    <div class="meta">
+                        <span>📅 <%= formatDate(a.created_at) %></span>
+                        <span>💬 <%= a.comment_count %></span>
+                    </div>
+                    <h3><%= a.title %></h3>
+                    <p class="excerpt"><%= truncate(a.excerpt || a.content, 120) %></p>
+                    <a href="/article?slug=<%= a.slug %>" class="read-more">Baca Selengkapnya →</a>
+                </div>
+            </article>
+            <% }) %>
+        </div>
+
+        <% if (totalPages > 1) { %>
+        <div class="pagination fade-in">
+            <% for (var i = 1; i <= totalPages; i++) { %>
+            <a href="/?hal=<%= i %><%= catSlug ? '&kategori='+catSlug : '' %>" class="<%= i === page ? 'active' : '' %>"><%= i %></a>
+            <% } %>
+        </div>
+        <% } %>
+        <% } %>
+    </div>
+</section>
+
+<%- include('partials/footer') %>

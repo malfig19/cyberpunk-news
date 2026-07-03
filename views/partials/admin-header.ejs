@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title><%= typeof title !== 'undefined' ? title + ' // ' : '' %>ADMIN ALFI PORTAL</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="admin-body">
+
+<div class="scanlines"></div>
+<canvas id="starfield"></canvas>
+
+<div class="admin-layout">
+    <aside class="admin-sidebar">
+        <div class="logo">
+            ALFI<span>_</span>ADMIN
+            <span class="sub-logo">// PANEL KONTROL</span>
+        </div>
+        <ul class="admin-nav">
+            <li><a href="/admin/" class="<%= activeNav === 'dashboard' ? 'active' : '' %>"><span class="icon">■</span> Dashboard</a></li>
+            <li><a href="/admin/articles" class="<%= activeNav === 'articles' ? 'active' : '' %>"><span class="icon">◆</span> Artikel</a></li>
+            <li><a href="/admin/categories" class="<%= activeNav === 'categories' ? 'active' : '' %>"><span class="icon">▲</span> Kategori</a></li>
+            <li><a href="/admin/logout"><span class="icon">✕</span> Logout</a></li>
+        </ul>
+    </aside>
+
+    <main class="admin-main">
+        <div class="admin-header">
+            <h1><%= heading %></h1>
+            <div class="user-info">
+                <span>▲ <%= typeof username !== 'undefined' ? username : 'Admin' %></span>
+                <a href="/admin/logout" class="logout-btn">LOGOUT</a>
+            </div>
+        </div>

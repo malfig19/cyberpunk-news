@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050510"/>
+      <stop offset="100%" stop-color="#1a0520"/>
+    </linearGradient>
+    <linearGradient id="neural-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff00de"/>
+      <stop offset="100%" stop-color="#8b00ff"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glow-strong">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <!-- Grid -->
+  <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+    <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#8b00ff" stroke-width="0.3" opacity="0.1"/>
+  </pattern>
+  <rect width="800" height="450" fill="url(#grid)"/>
+  <!-- Neural network nodes and connections -->
+  <g filter="url(#glow)">
+    <!-- Layer 1 -->
+    <circle cx="180" cy="100" r="8" fill="#ff00de" opacity="0.8"/>
+    <circle cx="180" cy="180" r="8" fill="#ff00de" opacity="0.8"/>
+    <circle cx="180" cy="260" r="8" fill="#ff00de" opacity="0.8"/>
+    <circle cx="180" cy="340" r="8" fill="#ff00de" opacity="0.8"/>
+    <!-- Layer 2 -->
+    <circle cx="320" cy="130" r="7" fill="#8b00ff" opacity="0.7"/>
+    <circle cx="320" cy="210" r="7" fill="#8b00ff" opacity="0.7"/>
+    <circle cx="320" cy="290" r="7" fill="#8b00ff" opacity="0.7"/>
+    <circle cx="320" cy="370" r="7" fill="#8b00ff" opacity="0.7"/>
+    <!-- Layer 3 -->
+    <circle cx="460" cy="100" r="7" fill="#8b00ff" opacity="0.7"/>
+    <circle cx="460" cy="180" r="7" fill="#8b00ff" opacity="0.7"/>
+    <circle cx="460" cy="260" r="7" fill="#8b00ff" opacity="0.7"/>
+    <circle cx="460" cy="340" r="7" fill="#8b00ff" opacity="0.7"/>
+    <circle cx="460" cy="420" r="7" fill="#8b00ff" opacity="0.7"/>
+    <!-- Layer 4 (output) -->
+    <circle cx="600" cy="140" r="9" fill="#00f0ff" opacity="0.9"/>
+    <circle cx="600" cy="240" r="9" fill="#00f0ff" opacity="0.9"/>
+    <circle cx="600" cy="340" r="9" fill="#00f0ff" opacity="0.9"/>
+  </g>
+  <!-- Connections (lines) -->
+  <g stroke="#ff00de" stroke-width="0.5" opacity="0.3">
+    <line x1="188" y1="100" x2="313" y2="130"/>
+    <line x1="188" y1="100" x2="313" y2="210"/>
+    <line x1="188" y1="180" x2="313" y2="130"/>
+    <line x1="188" y1="180" x2="313" y2="210"/>
+    <line x1="188" y1="180" x2="313" y2="290"/>
+    <line x1="188" y1="260" x2="313" y2="210"/>
+    <line x1="188" y1="260" x2="313" y2="290"/>
+    <line x1="188" y1="260" x2="313" y2="370"/>
+    <line x1="188" y1="340" x2="313" y2="290"/>
+    <line x1="188" y1="340" x2="313" y2="370"/>
+  </g>
+  <g stroke="#8b00ff" stroke-width="0.5" opacity="0.3">
+    <line x1="327" y1="130" x2="453" y2="100"/>
+    <line x1="327" y1="130" x2="453" y2="180"/>
+    <line x1="327" y1="210" x2="453" y2="180"/>
+    <line x1="327" y1="210" x2="453" y2="260"/>
+    <line x1="327" y1="210" x2="453" y2="340"/>
+    <line x1="327" y1="290" x2="453" y2="260"/>
+    <line x1="327" y1="290" x2="453" y2="340"/>
+    <line x1="327" y1="290" x2="453" y2="420"/>
+    <line x1="327" y1="370" x2="453" y2="340"/>
+    <line x1="327" y1="370" x2="453" y2="420"/>
+  </g>
+  <g stroke="#00f0ff" stroke-width="0.5" opacity="0.3">
+    <line x1="467" y1="100" x2="591" y2="140"/>
+    <line x1="467" y1="180" x2="591" y2="140"/>
+    <line x1="467" y1="180" x2="591" y2="240"/>
+    <line x1="467" y1="260" x2="591" y2="240"/>
+    <line x1="467" y1="340" x2="591" y2="240"/>
+    <line x1="467" y1="340" x2="591" y2="340"/>
+    <line x1="467" y1="420" x2="591" y2="340"/>
+  </g>
+  <!-- Brain outline -->
+  <ellipse cx="390" cy="230" rx="200" ry="160" fill="none" stroke="#ff00de" stroke-width="0.8" opacity="0.15" filter="url(#glow)"/>
+  <ellipse cx="390" cy="230" rx="190" ry="150" fill="none" stroke="#8b00ff" stroke-width="0.5" opacity="0.1"/>
+  <!-- Data pulses -->
+  <circle cx="180" cy="100" r="12" fill="none" stroke="#ff00de" stroke-width="0.5" opacity="0.4">
+    <animate attributeName="r" values="8;16;8" dur="2s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.4;0;0.4" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="600" cy="240" r="14" fill="none" stroke="#00f0ff" stroke-width="0.5" opacity="0.4">
+    <animate attributeName="r" values="9;18;9" dur="2.5s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.4;0;0.4" dur="2.5s" repeatCount="indefinite"/>
+  </circle>
+  <!-- Text -->
+  <text x="400" y="60" text-anchor="middle" font-family="Orbitron, monospace" font-size="32" font-weight="700" fill="#ff00de" filter="url(#glow)" letter-spacing="6">GPT-5</text>
+  <text x="400" y="415" text-anchor="middle" font-family="monospace" font-size="12" fill="#888" letter-spacing="4">ARTIFICIAL GENERAL INTELLIGENCE</text>
+</svg>
