@@ -20,10 +20,10 @@
     <a href="/" class="logo">ALFI<span>_</span>PORTAL</a>
     <button class="nav-toggle">☰</button>
     <ul class="nav-links">
-        <li><a href="/">Home</a></li>
+        <li style="margin-left:60px"><a href="/">Home</a></li>
         <% if (typeof categories !== 'undefined' && categories) { %>
           <% categories.forEach(function(cat) { %>
-            <li><a href="/?kategori=<%= cat.slug %>"><%= cat.name %></a></li>
+            <li<%= cat.slug === 'ai-machine-learning' ? ' style="margin-left:40px"' : '' %>><a href="/?kategori=<%= cat.slug %>"><%= cat.name %></a></li>
           <% }) %>
         <% } %>
         <li><a href="/admin/" class="admin-link">[Admin]</a></li>
